@@ -85,26 +85,21 @@ export default function NotesClient() {
 
   return (
     <div className="max-w-4xl mx-auto p-4">
-      <h1 className="text-3xl font-bold mb-4">Your Notes</h1>
-
-      {/* Add new note */}
+      <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">Your Notes</h1>
       <div className="mb-6 flex flex-col gap-2">
         <input
           value={newNoteTitle}
           onChange={(e) => setNewNoteTitle(e.target.value)}
           placeholder="New note title"
-          className="border p-2 rounded"
+          className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white p-2 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
         <textarea
           value={newNoteContent}
           onChange={(e) => setNewNoteContent(e.target.value)}
           placeholder="New note content"
-          className="border p-2 rounded"
+          className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white p-2 rounded focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
-        <button
-          onClick={addNote}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
-        >
+        <button onClick={addNote} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition-colors">
           Add Note
         </button>
       </div>
@@ -119,7 +114,7 @@ export default function NotesClient() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="bg-white p-4 rounded-2xl shadow-md hover:shadow-lg transition"
+              className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md border border-gray-200 dark:border-gray-700"
             >
               {editingId === note.id ? (
                 <>
@@ -132,7 +127,7 @@ export default function NotesClient() {
                         )
                       )
                     }
-                    className="border p-1 w-full rounded mb-2"
+                    className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white p-1 w-full rounded mb-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                   <textarea
                     value={note.content}
@@ -143,18 +138,18 @@ export default function NotesClient() {
                         )
                       )
                     }
-                    className="border p-1 w-full rounded mb-2"
+                    className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white p-1 w-full rounded mb-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                   <div className="flex gap-2 justify-end">
                     <button
                       onClick={() => saveEdit(note.id, note.title, note.content)}
-                      className="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600"
+                      className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded transition-colors"
                     >
                       Save
                     </button>
                     <button
                       onClick={() => setEditingId(null)}
-                      className="bg-gray-400 text-white px-3 py-1 rounded hover:bg-gray-500"
+                      className="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded transition-colors"
                     >
                       Cancel
                     </button>
@@ -162,21 +157,21 @@ export default function NotesClient() {
                 </>
               ) : (
                 <>
-                  <h2 className="font-bold text-lg text-gray-900">{note.title}</h2>
-                  <p className="mt-2 text-gray-700">{note.content}</p>
-                  <p className="mt-2 text-xs text-gray-500">
+                  <h2 className="font-bold text-lg text-gray-900 dark:text-white">{note.title}</h2>
+                  <p className="mt-2 text-gray-700 dark:text-gray-300">{note.content}</p>
+                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
                     Updated: {new Date(note.updatedAt).toLocaleString()}
                   </p>
                   <div className="flex gap-2 mt-2">
                     <button
                       onClick={() => setEditingId(note.id)}
-                      className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600"
+                      className="bg-yellow-600 hover:bg-yellow-700 px-3 py-1 rounded text-white transition-colors"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => deleteNote(note.id)}
-                      className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                      className="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-white transition-colors"
                     >
                       Delete
                     </button>
