@@ -2,35 +2,29 @@ import { NextResponse } from "next/server";
 import clientPromise from "../../../../lib/mongodb";
 import { ObjectId } from "mongodb";
 import { getServerSession } from "next-auth";
-import { authOptions } from "../../auth/[...nextauth]/route";
 
-export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.email) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
+// PUT /api/notes/[id]
+export async function PUT(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> } // params must be a Promise
+) {
+  const session = await getServerSession();
   const { id } = await params;
-  const { title, content } = await req.json();
 
-  console.log("PUT request for note ID:", id);
-  console.log("User email:", session.user.email);
+  if (!session?.user?.email) 
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const { title, content } = await req.json();
 
   const client = await clientPromise;
   const db = client.db();
   const col = db.collection("notes");
-
-  const existingNote = await col.findOne({ _id: new ObjectId(id) });
-  console.log("Existing note found:", !!existingNote);
-  if (existingNote) {
-    console.log("Note belongs to user:", existingNote.userEmail === session.user.email);
-  }
 
   const updated = await col.findOneAndUpdate(
     { _id: new ObjectId(id), userEmail: session.user.email },
     { $set: { title, content, updatedAt: new Date() } },
     { returnDocument: "after" }
   );
-
-  console.log("Update result:", updated);
 
   if (!updated) {
     return NextResponse.json({ error: "Note not found" }, { status: 404 });
@@ -46,11 +40,17 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   });
 }
 
-export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.email) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
+// DELETE /api/notes/[id]
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> } // params must be a Promise
+) {
+  const session = await getServerSession();
   const { id } = await params;
+
+  if (!session?.user?.email) 
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   const client = await clientPromise;
   const db = client.db();
   const col = db.collection("notes");

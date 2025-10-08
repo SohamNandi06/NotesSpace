@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import clientPromise from "../../../lib/mongodb";
 import { getServerSession } from "next-auth";
-import { authOptions } from "../auth/[...nextauth]/route";
 
+// GET /api/notes
 export async function GET() {
-  const session = await getServerSession(authOptions);
+  const session = await getServerSession(); // removed authOptions
   if (!session?.user?.email) return NextResponse.json([], { status: 401 });
 
   const client = await clientPromise;
@@ -28,8 +28,9 @@ export async function GET() {
   );
 }
 
+// POST /api/notes
 export async function POST(req: Request) {
-  const session = await getServerSession(authOptions);
+  const session = await getServerSession(); // removed authOptions
   if (!session?.user?.email)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
